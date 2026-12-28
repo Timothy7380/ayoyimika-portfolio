@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ayoyimika portfolio</title>
-<meta name="claude:search" content="Personal portfolio website for Ayoyimika, a full-stack web developer in Lagos, Nigeria. Visitors read about skills, services and working approach, then copy an email address to get in touch. Black and white design with huge condensed lettering and an animated sea of dots that reacts to the pointer. Also: developer portfolio, personal site, online CV.">
+<meta name="claude:search" content="Personal portfolio website for Ayoyimika, a full-stack web developer in Lagos, Nigeria. Visitors read about skills, services and working approach, type commands into a small terminal, and copy an email address to get in touch. Black and white design with huge condensed lettering and an animated sea of dots that turns into code symbols near the pointer. Also: developer portfolio, personal site, online CV.">
 <meta name="description" content="Ayoyimika is a full-stack web developer in Lagos, Nigeria, building modern, responsive and functional digital experiences.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
@@ -38,6 +38,9 @@ nav a{font:0.875rem/2.75rem var(--mono);text-decoration:none;color:var(--soft)}n
 @media(max-width:760px){#menu{display:inline-flex;min-height:2.75rem;padding:0 1rem}
 nav{display:none;position:absolute;inset:4rem 0 auto;background:#000;border-bottom:1px solid var(--line);padding:0.75rem clamp(1rem,4.5vw,4.5rem) 1.5rem;flex-direction:column;gap:0;max-height:calc(100svh - 4rem);overflow-y:auto}
 nav.open{display:flex}nav a{font:800 2.5rem/3.375rem var(--big);text-transform:uppercase;color:#fff}}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 0}
+@supports(animation-timeline:scroll()){header::after{animation:grow linear both;animation-timeline:scroll()}}
+@keyframes grow{to{transform:scaleX(1)}}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top">AYOYIMIKA</a>
@@ -58,11 +61,21 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 .foot div{display:flex;flex-wrap:wrap;gap:0.75rem}
 @media(max-width:680px){.foot{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:540px) and (orientation:landscape){.hero .wrap{padding-top:1.25rem}.foot{grid-template-columns:minmax(0,1fr) auto;margin-top:1rem;padding-block:0.875rem 1rem}}
+h1 .g{position:relative}
+h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;background:#000;color:#fff;visibility:hidden}
+h1 .g::before{animation:cut .7s steps(1) .5s 2}h1 .g::after{animation:cut2 .7s steps(1) .6s 2}
+@media(hover:hover){h1:hover .g::before{animation:cut .7s steps(1) 1}h1:hover .g::after{animation:cut2 .7s steps(1) 1}}
+@keyframes cut{0%{visibility:visible;clip-path:inset(18% 0 70% 0);transform:translateX(-.05em)}20%{visibility:visible;clip-path:inset(58% 0 30% 0);transform:translateX(.07em)}40%{visibility:visible;clip-path:inset(34% 0 60% 0);transform:translateX(-.09em)}60%{visibility:visible;clip-path:inset(76% 0 12% 0);transform:translateX(.04em)}80%,100%{visibility:hidden}}
+@keyframes cut2{0%{visibility:visible;clip-path:inset(66% 0 26% 0);transform:translateX(.06em)}25%{visibility:visible;clip-path:inset(26% 0 66% 0);transform:translateX(-.05em)}50%{visibility:visible;clip-path:inset(48% 0 44% 0);transform:translateX(.1em)}75%,100%{visibility:hidden}}
+h1 .type{animation:type 1.3s steps(25) .2s backwards}
+@keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+h1 .type i{display:inline-block;width:.36em;height:.7em;margin-left:.1em;background:#fff;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 </style>
 <section class="hero">
 <canvas id="sea" aria-hidden="true"></canvas>
 <div class="wrap">
-<h1 aria-label="Ayoyimika, full-stack web developer"><span class="fit">Ayoyimika</span><span class="fit">Full-stack web developer</span></h1>
+<h1 aria-label="Ayoyimika, full-stack web developer"><span class="fit g" data-t="Ayoyimika">Ayoyimika</span><span class="fit type">Full-stack web developer<i></i></span></h1>
 <div class="foot"><p>Building modern, responsive and functional digital experiences.</p>
 <div><a class="btn on" href="#services">What I do</a><a class="btn" href="#contact">Get in touch</a></div></div>
 </div>
@@ -74,9 +87,25 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 .about div+div p+p{margin-top:1.375rem}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+#about .about{align-items:end}
+#about .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.4rem 2.5rem;margin-top:2.5rem}
+.ed{border:1px solid #4a4a4a;border-radius:.6rem;background:#0c0c0c;font:clamp(.82rem,1.05vw,1rem)/1.9 var(--mono);display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:.45rem;border-bottom:1px solid #333;padding:.7rem 1rem;color:var(--soft);font:.875rem/1.4 var(--mono)}
+.bar i{width:.65rem;height:.65rem;border:1px solid #8a8a8a;border-radius:50%}.bar span{margin-left:.6rem}
+.ed ol{list-style:none;margin:0;padding:1.2rem 1rem 1.2rem 0;counter-reset:n;flex:1;display:flex;flex-direction:column;justify-content:center}
+.ed li{counter-increment:n;padding-left:calc(3.4rem + var(--i,0)*1.5em);position:relative;color:#9a9a9a;overflow-wrap:anywhere}
+.ed li::before{content:counter(n);position:absolute;left:0;width:2.2rem;text-align:right;color:#6b6b6b}
+.ed .in{--i:1}.ed b{font-weight:400;color:#fff}
+.ed li:last-child::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:.3em;vertical-align:text-bottom;background:#fff;animation:blink 1.1s steps(1) infinite}
+@media(hover:hover){.ed li:hover{background:#1b1b1b}}
+</style>
 <section id="about"><div class="wrap about">
-<div><h2>About me</h2><p class="lead">I am a Full-Stack Web Developer passionate about building modern, responsive and user-friendly web applications. I enjoy transforming ideas into functional digital solutions through thoughtful design, clean code and problem-solving.</p></div>
-<div><p>I work with technologies such as HTML, CSS, JavaScript, React and MongoDB to develop engaging user interfaces and data-driven applications.</p><p>I am committed to continuous learning, improving my technical abilities and staying updated with evolving web technologies. I enjoy taking on challenges, collaborating with others and creating digital experiences that solve real-world problems.</p></div>
+<div><h2>About me</h2><p class="lead">I am a Full-Stack Web Developer passionate about building modern, responsive and user-friendly web applications. I enjoy transforming ideas into functional digital solutions through thoughtful design, clean code and problem-solving.</p>
+<div class="txt"><p>I work with technologies such as HTML, CSS, JavaScript, React and MongoDB to develop engaging user interfaces and data-driven applications.</p><p>I am committed to continuous learning, improving my technical abilities and staying updated with evolving web technologies. I enjoy taking on challenges, collaborating with others and creating digital experiences that solve real-world problems.</p></div></div>
+<div class="ed" role="img" aria-label="Code editor showing Ayoyimika’s details as a JavaScript object">
+<div class="bar"><i></i><i></i><i></i><span>ayoyimika.js</span></div>
+<ol><li>const <b>ayoyimika</b> = {</li><li class="in">role: <b>'Full-stack web developer'</b>,</li><li class="in">location: <b>'Lagos, Nigeria'</b>,</li><li class="in">frontend: [<b>'React'</b>, <b>'JavaScript'</b>],</li><li class="in">database: <b>'MongoDB'</b>,</li><li class="in">versionControl: <b>'Git'</b>,</li><li class="in">learning: <b>true</b>,</li><li class="in">openTo: [<b>'opportunities'</b>, <b>'collaboration'</b>],</li><li>};</li><li>&nbsp;</li><li>export default <b>ayoyimika</b>;</li></ol></div>
 </div></section>
 
 <style>
@@ -85,7 +114,8 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 .row:first-of-type{margin-top:clamp(2.25rem,5vw,4.5rem)}
 .row h3{font:600 1.125rem/1.4 "Sofia Sans",sans-serif;text-transform:none;padding-top:.5em}
 .row ul{display:flex;flex-wrap:wrap;gap:.08em .5em;font:800 clamp(2.625rem,6.4vw,5.75rem)/.98 var(--big);text-transform:uppercase}
-.row li{transition:opacity .2s}@media(hover:hover){.row ul:hover li:not(:hover){opacity:.22}}
+.row li{transition:opacity .2s}.row li{position:relative}
+@media(hover:hover){.row ul:hover li:not(:hover){opacity:.22}.row li:hover{background:#000;color:#fff;z-index:1}.row li:hover::before,.row li:hover::after{position:absolute;top:0;background:#000;color:#9a9a9a;padding:0 .08em}.row li:hover::before{content:"<";right:100%}.row li:hover::after{content:"/>";left:100%}}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row h3{padding:0}}
 </style>
 <section id="skills"><div class="wrap">
@@ -96,7 +126,12 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 </div></section>
 
 <style>
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem clamp(1.25rem,2.6vw,2.5rem);margin-top:clamp(2.25rem,5vw,4.5rem)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(2.25rem,5vw,4.5rem);background:#3a3a3a;border:1px solid #3a3a3a}
+.four article{position:relative;background:#000;padding:clamp(1.4rem,2.2vw,2.4rem);padding-bottom:clamp(2rem,4vw,4rem)}
+.four article::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(#6a6a6a 1px,transparent 1.5px) 0 0/14px 14px;-webkit-mask:radial-gradient(14rem at var(--x,50%) var(--y,0%),#000,transparent);mask:radial-gradient(14rem at var(--x,50%) var(--y,0%),#000,transparent)}
+.four article>*{position:relative}
+@media(hover:hover){.four article:hover::before{opacity:1}.four article:hover svg *{animation:draw .9s ease-out both}}
+@keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
 .four svg{display:block;width:5.5rem;height:5.5rem;margin:0 0 1.75rem -.35rem;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.four p{margin-top:0.875rem}
 @media(max-width:1100px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
@@ -112,16 +147,20 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 
 <style>
 #approach{background:#141414}
-.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3.75rem);margin-top:clamp(2.25rem,5vw,4.5rem)}
-.six li{border-top:1px solid #4a4a4a;padding:1.375rem 0 clamp(2.5rem,5vw,4.5rem);font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.35;text-wrap:balance}
-@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}.six li{padding-bottom:1.625rem}}
+.log{position:relative;margin-top:clamp(2.25rem,5vw,4.5rem)}
+.log svg{position:absolute;left:0;top:0;width:clamp(3.2rem,9vw,8rem);height:100%;overflow:visible;fill:none;stroke-width:3}
+.log li{padding:clamp(.9rem,1.7vw,1.6rem) 0 clamp(.9rem,1.7vw,1.6rem) clamp(4.2rem,11vw,10rem);font:800 clamp(1.7rem,3.9vw,3.6rem)/1 var(--big);text-transform:uppercase;text-wrap:balance;transition:transform .25s}
+.log .b{stroke:#4a4a4a}.log .f{stroke:#fff}
+.log circle{fill:#141414;stroke:#fff}.log .hot{fill:#fff}
+@media(hover:hover){.log li:hover{transform:translateX(.35em)}}
+@supports(animation-timeline:view()){.log .f{stroke-dasharray:1 1;animation:line linear both;animation-timeline:view();animation-range:entry 20% cover 62%}}
+@keyframes line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #objective{background:#fff;color:#000}
 #objective .about{align-items:start}#objective p{color:#000}#objective .lead{margin:0}
 </style>
 <section id="approach"><div class="wrap">
 <h2>My development approach</h2>
-<ul class="six"><li>Writing clean, readable and maintainable code.</li><li>Building responsive and accessible interfaces.</li><li>Paying attention to user experience.</li><li>Breaking complex problems into manageable solutions.</li><li>Continuously learning and improving.</li><li>Working effectively with version control.</li></ul>
+<div class="log"><ul><li>Writing clean, readable and maintainable code.</li><li>Building responsive and accessible interfaces.</li><li>Paying attention to user experience.</li><li>Breaking complex problems into manageable solutions.</li><li>Continuously learning and improving.</li><li>Working effectively with version control.</li></ul><svg id="graph" aria-hidden="true"></svg></div>
 </div></section>
 
 <section id="objective"><div class="wrap about">
@@ -133,21 +172,31 @@ h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000
 #contact{position:relative;overflow:hidden;padding-bottom:clamp(3rem,6vw,5rem)}
 #contact h2{line-height:.8;font-size:inherit;font-weight:800}
 #contact h2 span{display:block;width:max-content;white-space:nowrap}
-.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem 3.75rem;margin-top:clamp(2.25rem,5vw,4rem)}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.5rem clamp(2rem,5vw,5rem);margin-top:clamp(2.25rem,5vw,4rem)}
+.say p{font-size:1.25rem}.say .mail{margin-top:1.5rem}
+#out{height:15rem;overflow-y:auto;padding:1rem;color:#cfcfcf;line-height:1.7;overflow-wrap:anywhere}#out p{max-width:none;color:inherit;white-space:pre-wrap;font-size:inherit}#out .c{color:#fff}#out .c::before{content:"$ ";color:#9a9a9a}#out p+.c{margin-top:.7rem}
+#cli{display:flex;align-items:center;border-top:1px solid #333;padding:0 1rem}#cli input{flex:1;height:3rem;margin-left:.6rem;border:0;background:none;color:#fff;font:1rem var(--mono);outline:0}#cli:focus-within{box-shadow:inset 0 0 0 2px #fff}#cli input::placeholder{color:#9a9a9a}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 1rem 1rem;border-top:1px solid #333}.chips button{min-height:2.75rem;padding:0 .9rem;border:1px solid #4a4a4a;border-radius:.3rem;background:none;color:#fff;font:.9rem var(--mono);cursor:pointer}
+@media(hover:hover){.chips button:hover{background:#fff;color:#000}}
 .say>p{font-size:1.25rem}
 .mail{display:block;width:fit-content;max-width:100%;font-size:clamp(1.1875rem,2.7vw,2.25rem);line-height:1.3;padding-block:0.625rem;text-underline-offset:0.4375rem;text-decoration-thickness:1px;overflow-wrap:anywhere;margin-bottom:0.75rem}
 .go2{display:flex;flex-wrap:wrap;gap:0.75rem}
 .say small{display:block;margin-top:1.75rem;font:0.9375rem var(--mono);color:var(--soft)}
-@media(max-width:760px){.say{grid-template-columns:minmax(0,1fr)}.mail{font-size:clamp(0.9375rem,5.4vw,2.125rem)}}
+@media(max-width:900px){.say{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mail{font-size:clamp(0.9375rem,5.4vw,2.125rem)}}
 footer{border-top:1px solid var(--line);font:0.875rem/1.5 var(--mono);color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.25rem 1.5rem;padding-block:1.125rem}footer a{line-height:2.75rem}footer span{line-height:2.75rem}
 </style>
 <section id="contact"><div class="wrap">
 <h2><span class="fit">Let’s connect</span></h2>
-<div class="say"><p>Have a project, opportunity or collaboration in mind? I would be glad to connect.</p>
-<div><a class="mail" href="mailto:olatunjiayoyimika0@gmail.com">olatunjiayoyimika0@gmail.com</a>
+<div class="say"><div><p>Have a project, opportunity or collaboration in mind? I would be glad to connect.</p>
+<a class="mail" href="mailto:olatunjiayoyimika0@gmail.com">olatunjiayoyimika0@gmail.com</a>
 <div class="go2"><button class="btn on" id="copy" aria-live="polite">Copy email</button><a class="btn" href="https://ng.linkedin.com/in/ayoyimika-olatunji-942b4b3b9">LinkedIn</a></div>
-<small>Lagos, Nigeria</small></div></div>
+<small>Lagos, Nigeria <span id="time"></span></small></div>
+<div class="ed term"><div class="bar"><i></i><i></i><i></i><span>Ask my terminal</span></div>
+<div id="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+<form id="cli"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command" aria-label="Terminal command"></form>
+<div class="chips" id="chips"></div></div></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Ayoyimika, full-stack web developer</span><a href="#top">Back to top</a></div></footer>
@@ -168,23 +217,51 @@ $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboa
 
 /* headlines sized to span the column exactly */
 const fit=()=>$$('.fit').forEach(s=>{let w=s.closest('.wrap').clientWidth;if(s.closest('h1')&&innerHeight<=540&&innerWidth>innerHeight)w=Math.min(w,Math.max(280,(innerHeight-200)*2.9));s.style.fontSize='100px';s.style.fontSize=100*w/s.getBoundingClientRect().width*.995+'px'});
-fit();document.fonts?.ready.then(fit);
+fit();document.fonts?.ready.then(()=>{fit();graph()});
 
 const size=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#fff';return [c,w,h]};
 
-/* the sea: a field of points in perspective, lifted by swells and by the pointer */
+/* services: light follows the pointer, icons redraw */
+$$('.four article').forEach(a=>{a.querySelectorAll('svg *').forEach(e=>e.setAttribute('pathLength',1));a.addEventListener('pointermove',e=>{const b=a.getBoundingClientRect();a.style.setProperty('--x',e.clientX-b.left+'px');a.style.setProperty('--y',e.clientY-b.top+'px')})});
+
+/* approach: a commit graph drawn through the middle of each line */
+const graph=()=>{const g=$('#graph'),w=g.clientWidth,R=Math.max(7,w*.085),m=R+3,n=w-R-3,y=$$('.log li').map(l=>l.offsetTop+l.offsetHeight/2),a=(y[0]+y[1])/2,b=(y[4]+y[5])/2;
+const main=`M${m} ${y[0]}V${y[5]}`,side=`M${m} ${y[0]}C${m} ${a} ${n} ${a} ${n} ${y[1]}V${y[4]}C${n} ${b} ${m} ${b} ${m} ${y[5]}`;
+g.innerHTML=['b','f'].map(c=>`<path class="${c}" pathLength="1" d="${main}"/><path class="${c}" pathLength="1" d="${side}"/>`).join('')+y.map((v,i)=>`<circle class="${i==5?'hot':''}" cx="${[1,2,4].includes(i)?n:m}" cy="${v}" r="${R}"/>`).join('')};
+
+/* contact: terminal */
+const out=$('#out'),cmd=$('#cmd'),hist=[];let hi=0;
+const say=(t,c,href)=>{const p=document.createElement('p');if(c)p.className=c;if(href){const a=document.createElement('a');a.href=href;a.textContent=t;p.append(a)}else p.textContent=t;out.append(p);out.scrollTop=out.scrollHeight};
+const CMD={
+help:()=>say('Commands: '+Object.keys(CMD).join(', ')),
+about:()=>say('Ayoyimika, full-stack web developer in Lagos, Nigeria. Building modern, responsive and functional digital experiences.'),
+skills:()=>$$('.row').forEach(w=>say(w.querySelector('h3').textContent+':\n  '+[...w.querySelectorAll('li')].map(l=>l.textContent).join(', '))),
+services:()=>say($$('.four h3').map(e=>e.textContent).join('\n')),
+email:()=>say('olatunjiayoyimika0@gmail.com','','mailto:olatunjiayoyimika0@gmail.com'),
+linkedin:()=>say('Open Ayoyimika’s LinkedIn profile','','https://ng.linkedin.com/in/ayoyimika-olatunji-942b4b3b9'),
+clear:()=>out.replaceChildren()};
+const exec=t=>{t=t.trim();if(!t)return;hist.push(t);hi=hist.length;say(t,'c');const k=t.toLowerCase();Object.hasOwn(CMD,k)?CMD[k]():say(`Command not found: ${t}. Try help.`)};
+$('#cli').onsubmit=e=>{e.preventDefault();exec(cmd.value);cmd.value=''};
+cmd.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));cmd.value=hist[hi]||''}};
+for(const k of Object.keys(CMD).slice(1)){const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>exec(k);$('#chips').append(b)}
+exec('about');exec('help');
+const clock=()=>$('#time').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Lagos'}).format(new Date());clock();setInterval(clock,15000);
+
+/* the sea: a field of points in perspective, lifted by swells and by the pointer. Points near the pointer turn into code, and a click sends out a ripple */
 const sea=$('#sea');let S,W,H,t=2,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true,raf=0,px=.68,pz=2,tx=.68,tz=2;
 const wave=(x,z)=>.30*Math.sin(x*1.5+z*.9+t*.5)+.20*Math.sin(x*2.7-z*1.6+t*.7)+.09*Math.sin(z*5+x*1.1-t);
-const paint=()=>{if(!W)return;S.clearRect(0,0,W,H);const f=Math.max(W*.62,520),top=H*.1,V=H*.58,big=Math.max(1,W/1500),step=Math.max(8,Math.min(26,W/110))/f*2,mx=(px-.5)*W/f;
+const GL=["{","}","<",">","/",";","0","1","=","(",")","[","]","*","+","#"],rip=[{x:-.4,z:1.8,t:2}];
+const paint=()=>{if(!W)return;S.clearRect(0,0,W,H);S.textAlign='center';S.textBaseline='middle';while(rip.length&&t-rip[0].t>4)rip.shift();const f=Math.max(W*.62,520),top=H*.1,V=H*.58,big=Math.max(1,W/1500),step=Math.max(8,Math.min(26,W/110))/f*2,mx=(px-.5)*W/f;
 for(let r=0;r<76;r++){const z=4.4*Math.pow(.978,r),k=f/z,half=W/2/k,n=Math.ceil(half/step),shift=r%2?step/2:0;
-for(let i=-n;i<=n;i++){const x=i*step+shift,dx=x-mx*pz,dz=z-pz,lift=.42*Math.exp(-(dx*dx+dz*dz)*2.2),y=wave(x,z)+lift,X=W/2+x*k,Y=top+(.92-y)*V/z;
+for(let i=-n;i<=n;i++){const x=i*step+shift,dx=x-mx*pz,dz=z-pz,lift=.42*Math.exp(-(dx*dx+dz*dz)*2.2),y=rip.reduce((a,o)=>{const A=t-o.t,d=Math.hypot(x-o.x,z-o.z)-A*.9;return Math.abs(d)<.5?a+.3*Math.cos(d*9)*Math.exp(-d*d*14-A*.7):a},wave(x,z)+lift),X=W/2+x*k,Y=top+(.92-y)*V/z;
 if(Y>H||Y<0)continue;const g=Math.max(.07,Math.min(1,.5+y*1.1))*Math.min(1,1.25-z*.17),q=big*Math.min(2.8,.75+1.5/z+y*.6);
-S.globalAlpha=g;S.fillRect(X,Y,q,q)}}};
+if(lift>.13&&(r+i)%2===0){S.globalAlpha=Math.min(1,g+lift);S.font=(big*(6+13/z)|0)+"px DM Mono,monospace";S.fillText(GL[(Math.abs(i*7+r*13)+(t*1.5+Math.abs(i)*.37|0))%16],X,Y)}else{S.globalAlpha=g;S.fillRect(X,Y,q,q)}}}};
 let last=0;const loop=n=>{raf=0;const d=Math.min(50,n-last);last=n;t+=d/1000;px+=(tx-px)*.05;pz+=(tz-pz)*.05;paint();kick()};
 const kick=()=>{if(run&&seen&&!raf)raf=requestAnimationFrame(loop)};
 $('.hero').addEventListener('pointermove',e=>{const b=sea.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;tz=Math.max(1.2,3.6-(e.clientY-b.top)/b.height*2.8)});
+$('.hero').addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;const b=sea.getBoundingClientRect(),f=Math.max(W*.62,520),z=Math.max(1.2,3.6-(e.clientY-b.top)/b.height*2.8);rip.push({x:((e.clientX-b.left)/b.width-.5)*W/f*z,z,t});if(rip.length>4)rip.shift()});
 const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;kick()});io.observe(sea);
-const all=()=>{fit();[S,W,H]=size(sea);paint()};
+const all=()=>{fit();[S,W,H]=size(sea);paint();graph()};
 let vw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==vw||sea.clientHeight!==H){vw=innerWidth;all()}});ro.observe(document.body);
 all();kick();
 }
