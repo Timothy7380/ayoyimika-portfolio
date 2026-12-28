@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ayoyimika portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Ayoyimika, a full-stack web developer in Lagos, Nigeria. Visitors read about skills, services, projects and working approach, then copy an email address to get in touch. Black and white design with huge condensed lettering and an animated sea of dots that reacts to the pointer. Also: developer portfolio, personal site, online CV.">
+<meta name="description" content="Ayoyimika is a full-stack web developer in Lagos, Nigeria, building modern, responsive and functional digital experiences.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#b9b9b9;--dim:#6f6f6f;--line:#2c2c2c;--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+/* everything is sized in rem, so big monitors scale the whole page up */
+html{font-size:max(100%,min(1vw,1.85vh));-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{width:min(100% - 2*clamp(1rem,4.5vw,4.5rem),85rem);margin-inline:auto}
+section{padding-block:clamp(4.5rem,10vw,9.375rem)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2,h3,.big{font-family:var(--big);font-weight:800;text-transform:uppercase;line-height:.9;text-wrap:balance}
+h2{font-size:clamp(2.75rem,7vw + 1.75rem,8rem)}h3{font-size:clamp(2.125rem,3.6vw,3.125rem)}
+p{max-width:62ch;color:var(--soft)}
+a{color:inherit}canvas{display:block;width:100%}
+:focus-visible{outline:2px solid currentColor;outline-offset:0.25rem}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.375rem;border:1px solid #fff;background:none;color:#fff;font:0.9375rem var(--mono);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.on{background:#fff;color:#000}@media(hover:hover){.btn:hover{background:#fff;color:#000}.btn.on:hover{background:#000;color:#fff}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.logo{font:800 1.875rem/1 var(--big);text-decoration:none;padding-block:0.5rem}
+nav{display:flex;gap:clamp(0.875rem,2.4vw,2.125rem)}
+nav a{font:0.875rem/2.75rem var(--mono);text-decoration:none;color:var(--soft)}nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:0.375rem}
+#menu{display:none}
+@media(max-width:760px){#menu{display:inline-flex;min-height:2.75rem;padding:0 1rem}
+nav{display:none;position:absolute;inset:4rem 0 auto;background:#000;border-bottom:1px solid var(--line);padding:0.75rem clamp(1rem,4.5vw,4.5rem) 1.5rem;flex-direction:column;gap:0;max-height:calc(100svh - 4rem);overflow-y:auto}
+nav.open{display:flex}nav a{font:800 2.5rem/3.375rem var(--big);text-transform:uppercase;color:#fff}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top">AYOYIMIKA</a>
+<button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;padding:0;min-height:calc(100svh - 4rem);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#sea{position:absolute;inset:0;height:100%;-webkit-mask:linear-gradient(#000 52%,transparent 80%);mask:linear-gradient(#000 52%,transparent 80%)}
+.hero .wrap{position:relative;padding-top:clamp(6.5rem,15svh,18.75rem)}
+h1{font-family:var(--big);font-weight:800;text-transform:uppercase;line-height:.78}
+h1 span{display:block;white-space:nowrap;width:max-content}
+h1 span+span{color:#8f8f8f;text-shadow:0 0 .1em #000,0 0 .2em #000,0 0 .3em #000;margin-top:.12em}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin-top:clamp(1.75rem,4vw,3.25rem);padding-block:1.5rem 2rem;border-top:1px solid #4a4a4a}
+.foot p{color:#fff;font-size:clamp(1.125rem,1.7vw,1.4375rem);line-height:1.4;max-width:34ch}
+.foot div{display:flex;flex-wrap:wrap;gap:0.75rem}
+#still{position:absolute;z-index:1;right:max(clamp(1rem,4.5vw,4.5rem),calc(50% - 42.5rem));top:1rem;min-height:2.75rem;border-color:#4a4a4a;background:#000;font-size:0.8125rem;padding:0 0.875rem}@media(hover:hover){#still:hover{background:#fff}}
+@media(max-width:680px){.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:540px) and (orientation:landscape){.hero .wrap{padding-top:1.25rem}.foot{grid-template-columns:minmax(0,1fr) auto;margin-top:1rem;padding-block:0.875rem 1rem}}
+</style>
+<section class="hero">
+<canvas id="sea" aria-hidden="true"></canvas>
+<button class="btn" id="still">Pause motion</button>
+<div class="wrap">
+<h1 aria-label="Ayoyimika, full-stack web developer"><span class="fit">Ayoyimika</span><span class="fit">Full-stack web developer</span></h1>
+<div class="foot"><p>Building modern, responsive and functional digital experiences.</p>
+<div><a class="btn on" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div></div>
+</div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,6vw,6.25rem);align-items:end}
+.lead{font-size:clamp(1.5625rem,3vw,2.625rem);line-height:1.25;color:#fff;max-width:none;margin-top:2.25rem;text-wrap:pretty}
+.about div+div p+p{margin-top:1.375rem}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap about">
+<div><h2>About me</h2><p class="lead">I am a Full-Stack Web Developer passionate about building modern, responsive and user-friendly web applications. I enjoy transforming ideas into functional digital solutions through thoughtful design, clean code and problem-solving.</p></div>
+<div><p>I work with technologies such as HTML, CSS, JavaScript, React and MongoDB to develop engaging user interfaces and data-driven applications.</p><p>I am committed to continuous learning, improving my technical abilities and staying updated with evolving web technologies. I enjoy taking on challenges, collaborating with others and creating digital experiences that solve real-world problems.</p></div>
+</div></section>
+
+<style>
+#skills{background:#fff;color:#000}
+.row{display:grid;grid-template-columns:minmax(0,14.375rem) minmax(0,1fr);gap:0.75rem 2.5rem;padding-block:clamp(1.5rem,3vw,2.5rem);border-top:2px solid #000}
+.row:first-of-type{margin-top:clamp(2.25rem,5vw,4.5rem)}
+.row h3{font:600 1.125rem/1.4 "Sofia Sans",sans-serif;text-transform:none;padding-top:.5em}
+.row ul{display:flex;flex-wrap:wrap;gap:.08em .5em;font:800 clamp(2.625rem,6.4vw,5.75rem)/.98 var(--big);text-transform:uppercase}
+.row li{transition:opacity .2s}@media(hover:hover){.row ul:hover li:not(:hover){opacity:.22}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row h3{padding:0}}
+</style>
+<section id="skills"><div class="wrap">
+<h2>Technical skills</h2>
+<div class="row"><h3>Frontend development</h3><ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React.js</li><li>Bootstrap</li><li>Responsive web design</li></ul></div>
+<div class="row"><h3>Database</h3><ul><li>MongoDB</li><li>Database management</li><li>CRUD operations</li></ul></div>
+<div class="row"><h3>Development tools</h3><ul><li>Git</li><li>GitHub</li><li>Visual Studio Code</li></ul></div>
+</div></section>
+
+<style>
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem clamp(1.25rem,2.6vw,2.5rem);margin-top:clamp(2.25rem,5vw,4.5rem)}
+.four canvas{aspect-ratio:4/3;margin-bottom:1.5rem}.four p{margin-top:0.875rem}
+@media(max-width:1100px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="services"><div class="wrap">
+<h2>What I do</h2>
+<div class="four">
+<article><canvas data-art="page" data-n="32" aria-hidden="true"></canvas><h3>Frontend development</h3><p>Building responsive, interactive and visually appealing user interfaces that provide smooth user experiences across different devices.</p></article>
+<article><canvas data-art="app" data-n="32" aria-hidden="true"></canvas><h3>Web application development</h3><p>Developing functional web applications with structured layouts, interactive features and organised application logic.</p></article>
+<article><canvas data-art="db" data-n="32" aria-hidden="true"></canvas><h3>Database management</h3><p>Working with MongoDB to store, organise and manage application data.</p></article>
+<article><canvas data-art="devices" data-n="32" aria-hidden="true"></canvas><h3>Responsive web design</h3><p>Creating websites that adapt seamlessly to desktops, tablets and mobile devices.</p></article>
+</div></div></section>
+
+<style>
+#projects{background:#141414}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.75rem 3.75rem;align-items:end;margin-bottom:clamp(2.25rem,5vw,4.5rem)}
+.proj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:#000}
+.proj+.proj{margin-top:clamp(1.25rem,2.5vw,2.25rem)}
+.proj canvas{aspect-ratio:16/10;height:100%}
+.proj>div{padding:clamp(1.5rem,3.4vw,3.25rem);display:flex;flex-direction:column;justify-content:flex-end;gap:1.25rem}
+.proj h3{font-size:clamp(2.25rem,4.4vw + 1.3rem,4.875rem)}
+.tech{font:0.9375rem/1.6 var(--mono);color:#fff;border-top:1px solid #4a4a4a;padding-top:1.125rem}
+.go{display:flex;flex-wrap:wrap;gap:0.75rem}.go:empty{display:none}
+@media(min-width:861px){.proj:nth-of-type(odd) canvas{order:2}.proj:nth-of-type(odd){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+@media(max-width:860px){.head,.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects"><div class="wrap">
+<div class="head"><h2>Featured projects</h2><p>I believe practical experience is an important part of becoming a better developer. My projects demonstrate my technical abilities, creativity and approach to solving problems.</p></div>
+<article class="proj"><canvas data-art="holdings" data-n="64" aria-hidden="true"></canvas><div><h3>Portfolio Management System</h3><p>A web-based application designed to help users manage and monitor investment portfolios, holdings and transactions.</p><p class="tech">HTML, CSS, JavaScript</p><div class="go" data-links="portfolioSystem"></div></div></article>
+<article class="proj"><canvas data-art="code" data-n="64" aria-hidden="true"></canvas><div><h3>Personal Web Projects</h3><p>A collection of web development projects demonstrating responsive design, frontend development and interactive functionality.</p><p class="tech">HTML, CSS, JavaScript, React</p><div class="go" data-links="webProjects"></div></div></article>
+</div></section>
+
+<style>
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3.75rem);margin-top:clamp(2.25rem,5vw,4.5rem)}
+.six li{border-top:1px solid #4a4a4a;padding:1.375rem 0 clamp(2.5rem,5vw,4.5rem);font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.35;text-wrap:balance}
+@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}.six li{padding-bottom:1.625rem}}
+#objective{background:#fff;color:#000}
+#objective .about{align-items:start}#objective p{color:#000}#objective .lead{margin:0}
+</style>
+<section id="approach"><div class="wrap">
+<h2>My development approach</h2>
+<ul class="six"><li>Writing clean, readable and maintainable code.</li><li>Building responsive and accessible interfaces.</li><li>Paying attention to user experience.</li><li>Breaking complex problems into manageable solutions.</li><li>Continuously learning and improving.</li><li>Working effectively with version control.</li></ul>
+</div></section>
+
+<section id="objective"><div class="wrap about">
+<p class="lead">I am seeking opportunities as a Full-Stack Web Developer where I can contribute my technical skills, learn from experienced professionals and participate in building innovative web applications.</p>
+<div><h3>Professional objective</h3><p style="margin-top:20px">I am enthusiastic about collaborating with development teams, tackling technical challenges and contributing to projects that create meaningful value.</p></div>
+</div></section>
+
+<style>
+#contact{position:relative;overflow:hidden;padding-bottom:clamp(3rem,6vw,5rem)}
+#contact h2{line-height:.8;font-size:inherit;font-weight:800}
+#contact h2 span{display:block;width:max-content;white-space:nowrap}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem 3.75rem;margin-top:clamp(2.25rem,5vw,4rem)}
+.say>p{font-size:1.25rem}
+.mail{display:block;width:fit-content;max-width:100%;font-size:clamp(1.1875rem,2.7vw,2.25rem);line-height:1.3;padding-block:0.625rem;text-underline-offset:0.4375rem;text-decoration-thickness:1px;overflow-wrap:anywhere;margin-bottom:0.75rem}
+.go2{display:flex;flex-wrap:wrap;gap:0.75rem}
+.say small{display:block;margin-top:1.75rem;font:0.9375rem var(--mono);color:var(--soft)}
+@media(max-width:760px){.say{grid-template-columns:minmax(0,1fr)}.mail{font-size:clamp(0.9375rem,5.4vw,2.125rem)}}
+footer{border-top:1px solid var(--line);font:0.875rem/1.5 var(--mono);color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.25rem 1.5rem;padding-block:1.125rem}footer a{line-height:2.75rem}footer span{line-height:2.75rem}
+</style>
+<section id="contact"><div class="wrap">
+<h2><span class="fit">Let’s connect</span></h2>
+<div class="say"><p>Have a project, opportunity or collaboration in mind? I would be glad to connect.</p>
+<div><a class="mail" href="mailto:olatunjiayoyimika0@gmail.com">olatunjiayoyimika0@gmail.com</a>
+<div class="go2"><button class="btn on" id="copy" aria-live="polite">Copy email</button><span class="go" data-links="profile"></span></div>
+<small>Lagos, Nigeria</small></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Ayoyimika, full-stack web developer</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+/* ---- YOUR LINKS: paste a full https:// address between the quotes.
+   A button appears for each one you fill in; empty ones stay hidden. ---- */
+const LINKS={
+  profile:{LinkedIn:'https://ng.linkedin.com/in/ayoyimika-olatunji-942b4b3b9'},
+  portfolioSystem:{'Live demo':'','Source code':''},
+  webProjects:{'Live demo':'','Source code':''}
+};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+$$('[data-links]').forEach(box=>{for(const [name,url] of Object.entries(LINKS[box.dataset.links]))if(url){const a=document.createElement('a');a.className='btn';a.href=url;a.textContent=name;box.append(a)}});
+
+/* menu */
+const nav=$('#nav'),menu=$('#menu');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.onclick=e=>e.target.closest('a')&&setMenu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+
+/* copy email */
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('olatunjiayoyimika0@gmail.com');b.textContent='Email copied'}catch{getSelection().selectAllChildren($('.mail'));b.textContent='Selected, now copy it'}setTimeout(()=>b.textContent='Copy email',2200)};
+
+/* headlines sized to span the column exactly */
+const fit=()=>$$('.fit').forEach(s=>{let w=s.closest('.wrap').clientWidth;if(s.closest('h1')&&innerHeight<=540&&innerWidth>innerHeight)w=Math.min(w-$("#still").offsetWidth-20,Math.max(280,(innerHeight-200)*2.9));s.style.fontSize='100px';s.style.fontSize=100*w/s.getBoundingClientRect().width*.995+'px'});
+fit();document.fonts?.ready.then(fit);
+
+/* dot-matrix pictures: draw small, then sample into dots */
+const box=(c,x,y,w,h,a=1)=>{c.globalAlpha=a;c.fillRect(x,y,w,h)};
+const clear=(c,x,y,w,h)=>c.clearRect(x,y,w,h);
+const frame=(c,x,y,w,h)=>{clear(c,x-1,y-1,w+2,h+2);box(c,x,y,w,h);clear(c,x+1,y+1,w-2,h-2)};
+const art={
+page(c){frame(c,4,3,24,18);box(c,5,6,22,1,.5);box(c,7,9,8,8,.75);box(c,17,9,8,1);box(c,17,11,8,1,.5);box(c,17,13,6,1,.5);box(c,17,16,5,2)},
+app(c){box(c,3,3,7,18,.9);box(c,12,3,17,5,.45);box(c,12,10,8,11,.7);box(c,22,10,7,5);box(c,22,17,7,4,.35)},
+db(c){for(const [y,a] of [[3,1],[10,.7],[17,.45]]){c.globalAlpha=a;c.beginPath();c.ellipse(16,y+2,10,2,0,0,7);c.rect(6,y,20,2);c.ellipse(16,y,10,2,0,0,7);c.fill()}},
+devices(c){frame(c,2,3,21,14);box(c,9,18,7,1,.6);frame(c,17,8,8,13);frame(c,24,12,6,10);box(c,5,6,9,4,.5);box(c,19,10,3,4,.5);box(c,26,14,2,3,.8)},
+holdings(c,w,h){const y=x=>h*.66-x*.32-Math.sin(x*.21)*4-Math.sin(x*.53+1)*2;for(let x=4;x<w-4;x++){const t=y(x);box(c,x,t,1,2);for(let j=t+3;j<h-3;j++)box(c,x,j,1,1,x%6<4?.5*(1-(j-t)/(h-t)):.06)}},
+code(c,w,h){c.strokeStyle='#fff';c.lineWidth=3;c.lineJoin='miter';for(const [k,a] of [[0,1],[3.5,.35]]){c.globalAlpha=a;c.beginPath();c.moveTo(21-k,9+k);c.lineTo(9-k,20+k);c.lineTo(21-k,31+k);c.moveTo(37-k,7+k);c.lineTo(27-k,33+k);c.moveTo(43-k,9+k);c.lineTo(55-k,20+k);c.lineTo(43-k,31+k);c.stroke()}}
+};
+const size=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#fff';return [c,w,h]};
+const dots=cv=>{const [c,w,h]=size(cv);if(!w)return;const n=+cv.dataset.n,s=w/n,m=Math.round(h/s),o=document.createElement('canvas');o.width=n;o.height=m;const k=o.getContext('2d');k.fillStyle='#fff';art[cv.dataset.art](k,n,m);const px=k.getImageData(0,0,n,m).data;
+for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=px[(j*n+i)*4+3]/255;c.globalAlpha=.2+a*.8;c.beginPath();c.arc((i+.5)*s,(j+.5)*s,s*(.09+a*.31),0,7);c.fill()}};
+
+/* the sea: a field of points in perspective, lifted by swells and by the pointer */
+const sea=$('#sea'),still=$('#still');let S,W,H,t=2,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true,raf=0,px=.68,pz=2,tx=.68,tz=2;
+const wave=(x,z)=>.30*Math.sin(x*1.5+z*.9+t*.5)+.20*Math.sin(x*2.7-z*1.6+t*.7)+.09*Math.sin(z*5+x*1.1-t);
+const paint=()=>{if(!W)return;S.clearRect(0,0,W,H);const f=Math.max(W*.62,520),top=H*.1,V=H*.58,big=Math.max(1,W/1500),step=Math.max(8,Math.min(26,W/110))/f*2,mx=(px-.5)*W/f;
+for(let r=0;r<76;r++){const z=4.4*Math.pow(.978,r),k=f/z,half=W/2/k,n=Math.ceil(half/step),shift=r%2?step/2:0;
+for(let i=-n;i<=n;i++){const x=i*step+shift,dx=x-mx*pz,dz=z-pz,lift=.42*Math.exp(-(dx*dx+dz*dz)*2.2),y=wave(x,z)+lift,X=W/2+x*k,Y=top+(.92-y)*V/z;
+if(Y>H||Y<0)continue;const g=Math.max(.07,Math.min(1,.5+y*1.1))*Math.min(1,1.25-z*.17),q=big*Math.min(2.8,.75+1.5/z+y*.6);
+S.globalAlpha=g;S.fillRect(X,Y,q,q)}}};
+let last=0;const loop=n=>{raf=0;const d=Math.min(50,n-last);last=n;t+=d/1000;px+=(tx-px)*.05;pz+=(tz-pz)*.05;paint();kick()};
+const kick=()=>{if(run&&seen&&!raf)raf=requestAnimationFrame(loop)};
+const label=()=>still.textContent=run?'Pause motion':'Play motion';
+still.onclick=()=>{run=!run;if(!run){cancelAnimationFrame(raf);raf=0}label();kick()};
+$('.hero').addEventListener('pointermove',e=>{const b=sea.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;tz=Math.max(1.2,3.6-(e.clientY-b.top)/b.height*2.8)});
+const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting;kick()});io.observe(sea);
+const all=()=>{fit();[S,W,H]=size(sea);paint();$$('[data-art]').forEach(dots)};
+let vw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==vw||sea.clientHeight!==H){vw=innerWidth;all()}});ro.observe(document.body);
+label();all();kick();
+}
+</script>
+</body>
+</html>
